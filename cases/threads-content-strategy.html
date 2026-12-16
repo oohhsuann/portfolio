@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拆解流量背後的追蹤轉換｜Tammy Li</title>
+  <meta name="description" content="交換生活與美食兩個 Threads 帳號｜用數據滾動調整內容">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+
+<style>
+:root {
+  --desk: #4A382D;
+  --ink: #4A382D;
+  --ink-2: #4A382D;
+  --ink-3: #4A382D;
+  --paper: #F4EFE7;
+  --tab: #F4EFE7;
+  --binder: #4A382D;
+  --grid: #5F0C2F;
+  --crinkle: #B7C4D8;
+  --strap: #B7C4D8;
+  --on-desk: #F4EFE7;
+  --mono: "Courier Prime", "LXGW WenKai Mono TC", ui-monospace, monospace;
+  --heavy: "Inter Tight", "Noto Sans TC", system-ui, sans-serif;
+  --sans: "Inter Tight", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --serif: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .94 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .17 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .03' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting surfaceScale='5' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --tab-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44C9 44 13 41 16 34L24 11C27 3 31 0 39 0H44V44Z'/%3E%3C/svg%3E");
+  --tab-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' preserveAspectRatio='none'%3E%3Cpath d='M44 44C35 44 31 41 28 34L20 11C17 3 13 0 5 0H0V44Z'/%3E%3C/svg%3E");
+}
+:root {
+  --blue: var(--ink); --blue-ink: var(--ink);
+  --field: var(--paper); --field-2: var(--paper);
+  --rule: rgba(74,56,45,.3); --rule-strong: var(--ink);
+  --rule-desk: rgba(244,239,231,.3);
+  --noto: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --sans: var(--noto); --serif: var(--noto); --mono: var(--noto); --heavy: var(--noto);
+}
+html { scrollbar-color: #4A382D var(--desk); }
+body { background: var(--desk) var(--grain-light); background-color: #4A382D; color: var(--ink); font-family: var(--sans); }
+.foot5 { background-color: #4A382D; }
+.skip { background: var(--paper); color: var(--ink); }
+.desk5 { max-width: 1440px; margin: 0 auto; padding: 0 clamp(14px, 2.4vw, 40px); }
+.sheet {
+  position: relative; isolation: isolate;
+  margin-top: 64px;
+  padding: clamp(20px, 2.2vw, 32px) clamp(22px, 4vw, 64px) clamp(32px, 3.6vw, 56px);
+  background: var(--paper) var(--grain);
+  border-radius: 4px 14px 14px 14px;
+  box-shadow: 0 1px 0 rgba(244,239,231,.6) inset, 0 26px 40px -22px rgba(74,56,45,.65), 0 3px 8px rgba(74,56,45,.25);
+}
+.sheet__tab {
+  position: absolute; left: 0; bottom: 100%; z-index: -1;
+  height: 42px; padding: 2px 52px 0;
+  display: flex; align-items: center;
+  background: var(--tab) var(--grain);
+  -webkit-mask: var(--tab-l) left top / 44px 100% no-repeat, linear-gradient(#4A382D 0 0) center / calc(100% - 86px) 100% no-repeat, var(--tab-r) right top / 44px 100% no-repeat;
+          mask: var(--tab-l) left top / 44px 100% no-repeat, linear-gradient(#4A382D 0 0) center / calc(100% - 86px) 100% no-repeat, var(--tab-r) right top / 44px 100% no-repeat;
+  font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #4A382D; white-space: nowrap;
+}
+.c5 { font-size: 16px; line-height: 1.7; }
+.c5-head { margin-top: 0; }
+.c5-head h1 { font-weight: 900; font-size: 28px; line-height: 1.35; letter-spacing: -.01em; }
+.c5-lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s7); align-items: stretch; }
+.c5-intro, .c5-how { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s2); }
+.c5-how p, .c5-how ul { margin: 0; }
+.c5-intro > p { font-size: 16px; line-height: 1.8; color: var(--ink-2); }
+.c5-how h2 { font-size: 16px; font-weight: 700; }
+.c5-how p { font-size: 16px; line-height: 1.7; }
+.c5-how ul { margin: var(--s1) 0 0; padding-left: 1.2em; font-size: 16px; line-height: 1.7; }
+.c5-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s7); margin-top: var(--s6); align-items: start; }
+.c5-col > h2 { font-size: 19px; font-weight: 900; border-top: 2px solid var(--ink); padding-top: var(--s2); margin-bottom: var(--s4); }
+.c5-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); align-items: start; }
+.c5-cell__text > p:first-child { margin-top: var(--s2); }
+.c5-cell__text > p + p { margin-top: var(--s1); }
+.c5-cell h3 { font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
+.c5-big {
+  display: inline-block; justify-self: start; margin-top: 2px;
+  font-weight: 900; line-height: 1.05; letter-spacing: -.02em; color: var(--ink);
+  padding: 0 .08em;
+  background: linear-gradient(transparent 56%, var(--crinkle) 56% 90%, transparent 90%);
+}
+.c5-col--main .c5-big { font-size: clamp(48px, 4.6vw, 68px); }
+.c5-col--side .c5-big { font-size: clamp(28px, 2.5vw, 36px); }
+.c5-cell p { margin-top: var(--s2); font-size: 15.5px; line-height: 1.75; }
+.c5-col--side .c5-cell p, .c5-col--side .c5-cell li { font-size: 14.5px; line-height: 1.7; }
+.c5-cell ul { margin: var(--s1) 0 0; padding-left: 1.2em; }
+.c5-cell small { display: block; margin-top: var(--s2); font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+.c5-cell b { font-weight: 700; color: var(--ink); }
+.c5-table { width: 100%; margin-top: var(--s3); border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.c5-table th, .c5-table td { padding: 6px 8px 6px 6px; text-align: right; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.c5-table th:first-child, .c5-table td:first-child { text-align: left; }
+.c5-table thead th { font-weight: 500; font-size: 12.5px; color: var(--ink-3); border-bottom: 1px solid var(--ink-2); }
+.c5-table td:last-child { font-weight: 700; color: var(--ink); }
+.c5-table tr.is-hi td { background: var(--crinkle); }
+.mini { margin: var(--s4) 0 0; background: var(--grid) var(--grain); padding: var(--s2) var(--s3) var(--s2); border-radius: 4px; }
+.mini figcaption { font-size: 13px; font-weight: 500; padding-bottom: var(--s1); color: var(--paper); }
+.mini svg { display: block; width: 100%; height: auto; max-height: 160px; }
+.mini .axis { stroke: rgba(244,239,231,.6); stroke-width: 1; }
+.mini .ln { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.mini .ln--ex { stroke: var(--paper); }
+.mini .ln--fd { stroke: var(--crinkle); stroke-dasharray: 5 4; }
+.mini .mark { fill: var(--grid); stroke: var(--paper); stroke-width: 1.5; }
+.mini text { font-size: 11.5px; fill: var(--paper); }
+.mini .lab--ex { fill: var(--paper); font-weight: 700; }
+.mini .lab--fd { fill: var(--crinkle); font-weight: 700; }
+.mini .note { font-weight: 700; fill: var(--paper); paint-order: stroke; stroke: var(--grid); stroke-width: 4px; }
+.sheet__meta {
+  position: absolute; right: 0; bottom: 100%; height: 42px; margin: 0;
+  display: flex; align-items: center;
+  font-size: 13px; color: var(--on-desk); white-space: nowrap;
+}
+.sheet__meta a { color: var(--on-desk); }
+.sheet__meta a:hover { color: var(--paper); }
+.desk5 { padding-bottom: 40px; }
+.foot5 {
+  display: flex; justify-content: flex-end; gap: var(--s4);
+  padding: 20px 0 36px;
+  font-size: 12.5px; color: var(--on-desk);
+}
+.foot5 a { color: var(--on-desk); }
+.foot5 a:hover { color: var(--paper); }
+@media (max-width: 900px) {
+  .c5-lead, .c5-cols { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+}
+@media (max-width: 640px) {
+  .c5-cells { grid-template-columns: minmax(0, 1fr); }
+  .sheet { margin-top: 52px; border-radius: 4px 10px 10px 10px; }
+  .sheet__tab { height: 34px; padding: 2px 32px 0; font-size: 11px; letter-spacing: .08em; }
+  .sheet__meta { height: 34px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+
+<main class="desk5" id="main">
+  <article class="sheet c5">
+  <p class="sheet__tab" aria-hidden="true">Content Strategy</p>
+  <p class="sheet__meta">Tammy Li 作品集・<a href="../folder-theme/index.html">回首頁</a></p>
+  <header class="c5-head">
+    <div class="c5-lead">
+      <div class="c5-intro">
+        <h1 style="view-transition-name: title-5">流量高，不代表追蹤轉換也好。</h1>
+        <p>我經營兩個 Threads 帳號，一個分享荷蘭交換生活，一個分享美食，並逐篇整理共 92 篇貼文的數據。分析過程中，我發現不同貼文在瀏覽量與追蹤轉換上的表現差異很大，因此進一步拆解兩項指標，找出各自有效的內容做法。</p>
+      </div>
+      <section class="c5-how" aria-labelledby="h-how">
+        <h2 id="h-how">我怎麼分析</h2>
+        <p>依照不同目標，分別觀察內容成效：</p>
+        <ul><li>追蹤：哪些內容更能吸引讀者持續關注？</li><li>流量：哪種內容呈現方式更容易獲得瀏覽？</li></ul>
+      </section>
+    </div>
+  </header>
+
+  <div class="c5-cols">
+    <section class="c5-col c5-col--main" aria-labelledby="h-follow">
+      <h2 id="h-follow" data-preview>提高轉換率</h2>
+      <div class="c5-cells">
+        <div class="c5-cell">
+          <h3>發現｜荷蘭交換生活帳號</h3>
+          <span class="c5-big" data-preview>126 倍</span>
+          <div class="c5-cell__text"><p>雅思準備系列第一篇的轉換率，是交換生活心情文的 126 倍。</p></div>
+          <table class="c5-table">
+            <thead><tr><th scope="col">貼文</th><th scope="col">瀏覽數</th><th scope="col">追蹤數</th><th scope="col">轉換率</th></tr></thead>
+            <tbody>
+              <tr class="is-hi"><td>雅思準備系列第一篇</td><td>24,417</td><td>127</td><td>0.52%</td></tr>
+              <tr><td>瀏覽量最高的交換生活心情文</td><td>217,463</td><td>9</td><td>0.004%</td></tr>
+            </tbody>
+          </table>
+          <p><b>我的觀察：</b>系列第一篇往往是吸引新讀者的主要入口，因此可以在第一篇就清楚呈現系列價值，讓讀者有理由持續追蹤。</p>
+        </div>
+        <div class="c5-cell">
+          <h3>應用｜美食帳號</h3>
+          <span class="c5-big" data-preview>提升 20 倍</span>
+          <div class="c5-cell__text"><p>將交換帳號的觀察延伸到美食帳號：</p>
+            <p>→ 推出咖啡廳推薦系列，並在第一篇預告後續每週分享兩間咖啡廳，讓讀者知道未來還有什麼內容值得期待。</p>
+            <p>系列第一篇的轉換率，約為先前 13 篇貼文平均值的 20 倍。</p></div>
+          <table class="c5-table">
+            <thead><tr><th scope="col">比較項目</th><th scope="col">轉換率</th></tr></thead>
+            <tbody>
+              <tr class="is-hi"><td>咖啡廳推薦系列第一篇</td><td>0.33%</td></tr>
+              <tr><td>先前 13 篇貼文平均</td><td>0.016%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="c5-col c5-col--side" aria-labelledby="h-reach">
+      <h2 id="h-reach" data-preview>提高內容瀏覽</h2>
+      <div class="c5-cell">
+        <h3>格式調整｜2026/11 起</h3>
+        <span class="c5-big" data-preview>396 → 21,555</span>
+        <p>改版前主文最低 396 次瀏覽，改版後最高 21,555 次。</p>
+        <p><b>觀察到的變化：</b>Threads 熱門貼文轉向短文和明確的開頭鉤子，所以我把內容拆開呈現。</p>
+        <ul><li>改版前：主文放入完整資訊</li><li>改版後：短 hook 主文＋完整資訊放在置頂留言</li></ul>
+        <small>主文瀏覽中位數由 2,634（改版前 20 篇）提升至 8,368（改版後 4 篇），約 3 倍</small>
+      </div>
+      <figure class="mini">
+        <figcaption>兩個帳號的累計瀏覽，約 68 萬次</figcaption>
+        <svg viewBox="0 0 360 130" role="img" aria-labelledby="mini-t mini-d">
+          <title id="mini-t">累計瀏覽折線</title>
+          <desc id="mini-d">交換帳號：2025/08 166、2025/09 11,761、2025/10 66,003、2025/11 341,759、2025/12 355,840、2026/04 366,059。美食帳號：2025/02 9,701、2025/05 168,555、2025/08 209,830、2026/03 232,592、2026/05 270,021、2026/11 302,206、2026/12 316,211。</desc>
+          <line class="axis" x1="10" x2="306" y1="118" y2="118"/>
+          <polyline class="ln ln--fd" points="10.0,115.5 49.5,75.4 89.1,65.0 181.4,59.2 207.7,49.8 286.8,41.7 300.0,38.1"/>
+          <polyline class="ln ln--ex" points="89.1,118.0 102.3,115.0 115.5,101.3 128.6,31.7 141.8,28.1 194.5,25.5"/>
+          <text class="lab lab--ex" x="200.5" y="29.5">交換帳號</text>
+          <text class="lab lab--fd" x="306.0" y="42.1">美食帳號</text>
+          <circle class="mark" cx="115.5" cy="101.3" r="4"/><text class="note" x="124.5" y="113.3">雅思準備系列</text>
+          <circle class="mark" cx="207.7" cy="49.8" r="4"/><text class="note" x="207.7" y="81.8" text-anchor="middle">咖啡廳推薦系列</text>
+        </svg>
+      </figure>
+    </section>
+  </div>
+
+  </article>
+</main>
+
+<script src="../js/delight.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+
+:root {
+  --desk: #4A382D;
+  --ink: #4A382D;
+  --ink-2: #4A382D;
+  --ink-3: #4A382D;
+  --paper: #F4EFE7;
+  --tab: #F4EFE7;
+  --binder: #4A382D;
+  --grid: #5F0C2F;
+  --crinkle: #B7C4D8;
+  --strap: #B7C4D8;
+  --on-desk: #F4EFE7;
+  --mono: "Courier Prime", "LXGW WenKai Mono TC", ui-monospace, monospace;
+  --heavy: "Inter Tight", "Noto Sans TC", system-ui, sans-serif;
+  --sans: "Inter Tight", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --serif: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .94 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .17 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .03' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting surfaceScale='5' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --tab-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44C9 44 13 41 16 34L24 11C27 3 31 0 39 0H44V44Z'/%3E%3C/svg%3E");
+  --tab-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' preserveAspectRatio='none'%3E%3Cpath d='M44 44C35 44 31 41 28 34L20 11C17 3 13 0 5 0H0V44Z'/%3E%3C/svg%3E");
+}
+:root {
+  --blue: var(--strap); --blue-ink: var(--ink);
+  --field: var(--grid); --field-2: #F4EFE7;
+  --rule: rgba(74,56,45,.3); --rule-strong: var(--ink);
+  --rule-desk: rgba(244,239,231,.3);
+  --noto: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --sans: var(--noto); --serif: var(--noto); --mono: var(--noto); --heavy: var(--noto);
+  --sheet-w: min(1372px, calc(100% - 2 * clamp(14px, 2.4vw, 40px)));
+}
+html { scrollbar-color: #4A382D var(--desk); }
+body { background: var(--desk) var(--grain-light); background-color: #4A382D; color: var(--ink); font-family: var(--sans); }
+::selection { background: var(--crinkle); color: var(--ink); }
+h1, h2, h3, h4, b, strong, .cc-label b, .masthead__name { font-family: var(--sans); }
+main.page {
+  position: relative; isolation: isolate;
+  width: var(--sheet-w); max-width: none;
+  margin: 64px auto 40px;
+  padding: clamp(20px, 2.2vw, 32px) clamp(22px, 4vw, 64px) clamp(28px, 3vw, 48px);
+  background: var(--paper) var(--grain);
+  border-radius: 4px 14px 14px 14px;
+  box-shadow: 0 1px 0 rgba(244,239,231,.6) inset, 0 26px 40px -22px rgba(74,56,45,.65), 0 3px 8px rgba(74,56,45,.25);
+}
+.fc-tab {
+  position: absolute; left: 0; bottom: 100%; z-index: -1; margin: 0;
+  height: 42px; padding: 2px 52px 0;
+  display: flex; align-items: center;
+  background: var(--tab) var(--grain);
+  -webkit-mask: var(--tab-l) left top / 44px 100% no-repeat, linear-gradient(#4A382D 0 0) center / calc(100% - 86px) 100% no-repeat, var(--tab-r) right top / 44px 100% no-repeat;
+          mask: var(--tab-l) left top / 44px 100% no-repeat, linear-gradient(#4A382D 0 0) center / calc(100% - 86px) 100% no-repeat, var(--tab-r) right top / 44px 100% no-repeat;
+  font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #4A382D; white-space: nowrap;
+}
+.exhibit__figure, .exhibit:hover .exhibit__figure, .flowchart__frame { background: var(--crinkle); }
+.flow .node--mine { stroke: var(--grid); }
+.flow .frame { stroke: var(--grid); }
+.flow .label--frame { fill: var(--grid); }
+.legend rect[fill="none"][stroke-dasharray] { stroke: var(--grid); }
+.legend rect[stroke-width="2"] { stroke: var(--grid); }
+.legend li:has(rect[fill="none"][stroke-dasharray]), .legend li:has(rect[stroke-width="2"]) { color: var(--grid); }
+[style*="#B7C4D8"] { background: var(--crinkle) !important; }
+main [stroke="#B7C4D8"] { stroke: var(--strap); }
+main [stroke="#B7C4D8"] { stroke: var(--crinkle); }
+main [fill="#B7C4D8"] { fill: var(--strap); }
+main [fill="#F4EFE7"] { fill: #F4EFE7; }
+main [stroke="#4A382D"] { stroke: var(--ink); }
+main [fill="#4A382D"] { fill: var(--ink); }
+main [stroke="#4A382D"] { stroke: var(--ink-3); }
+main [stroke="rgba(74,56,45,.3)"] { stroke: rgba(74,56,45,.3); }
+:root {
+  --fs-h1: 32px;
+  --fs-sub: 20px;
+  --fs-block: 18px;
+  --fs-item: 16px;
+  --fs-label: 15px;
+  --fs-body: 15px;
+}
+@media (max-width: 640px) {
+  :root { --fs-h1: 26px; --fs-sub: 17px; --fs-block: 16px; --fs-item: 15px; --fs-label: 14px; --fs-body: 14px; }
+}
+.case-type h1 { font-size: var(--fs-h1); font-weight: 700; }
+.case-type .case-head__sub { font-size: var(--fs-sub); }
+.case-type :is(.cc-label, .section__label) { font-size: var(--fs-block); }
+.case-type :is(.tl-step > b, .cc-steps li > b, .section__body > h2) { font-size: var(--fs-item); }
+.case-type .tl-d b { font-size: var(--fs-label); }
+.case-type :is(.cc-blk > p, .intro p, .section__body > p, .tl-d, .cc-steps li > span) { font-size: var(--fs-body); }
+.cc-fig {
+  background: color-mix(in srgb, var(--paper) 45%, white) var(--grain);
+  border: 1px solid rgba(74,56,45,.45);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(74,56,45,.22), 0 12px 24px -12px rgba(74,56,45,.55);
+}
+#fig1.cc-fig { rotate: -.4deg; }
+#fig2.cc-fig { rotate: .5deg; }
+@media (max-width: 640px) {
+  main.page { margin-top: 52px; border-radius: 4px 10px 10px 10px; }
+  .fc-tab { height: 34px; padding: 2px 32px 0; font-size: 11px; letter-spacing: .08em; }
+}

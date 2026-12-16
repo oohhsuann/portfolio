@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>串聯營運與技術團隊，打造自動化佈局流程｜Tammy Li</title>
+  <meta name="description" content="蝦皮店到店理貨中心｜每週 2,500+ 間門市的佈局作業">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+
+<style>
+.cc-head h1 { color: var(--ink); }
+.cc-label { color: var(--ink); }
+.cc-lead { font-size: 14px; color: var(--ink-3); margin: 0 0 var(--s3); }
+.tl {
+  list-style: none; margin: var(--s5) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6);
+}
+.tl-step { line-height: 1.7; }
+.tl-step > b { display: block; line-height: 1.35; color: var(--ink); }
+.tl-num { color: var(--grid, var(--ink)); font-variant-numeric: tabular-nums; }
+.tl-list { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.tl-list li { position: relative; padding-left: 14px; }
+.tl-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; background: currentColor; border-radius: 50%; opacity: .55; }
+.tl-d { color: var(--ink-2); display: block; }
+.tl-d b { color: var(--ink); }
+.tl-d strong { font-weight: 700; color: var(--ink); }
+.kpis { list-style: none; margin: var(--s4) 0 0; padding: var(--s3) 0 0; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.kpi { display: flex; flex-direction: column; gap: 2px; }
+.kpi__n { font-size: clamp(28px, 2.6vw, 38px); font-weight: 700; line-height: 1.15; color: var(--grid, var(--ink)); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.kpi__l { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.figref { color: var(--blue-ink); text-underline-offset: .2em; }
+.deep { margin-top: var(--s6); border-top: 2px solid var(--ink); }
+.deep > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: var(--s3);
+  padding: var(--s3) 0; font-weight: 700; font-size: 15px;
+}
+.deep > summary::-webkit-details-marker { display: none; }
+.deep > summary::before { content: "+"; font-family: var(--serif); color: var(--blue-ink); font-size: 20px; width: 1ch; }
+.deep[open] > summary::before { content: "−"; }
+.deep > summary span { font-weight: 400; font-size: 13px; color: var(--ink-3); }
+.deep > summary:hover { color: var(--blue-ink); }
+.deep .cc-flows { margin-top: 0; }
+.tl-d, .tl-d b, .tl-d strong { transition: color .25s var(--ease-out); }
+@media (hover: hover) {
+  .tl-step:hover > b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  .tl:has(.tl-step:hover) .tl-step:not(:hover) :is(.tl-d, .tl-d b, .tl-d strong) { color: var(--ink-3); }
+}
+@media (max-width: 900px) {
+  .tl { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s3); }
+}
+</style>
+<link rel="stylesheet" href="../css/folder-case.css">
+</head>
+<body>
+<a class="skip" href="#s">跳到內容</a>
+<main class="page cc case-type">
+  <p class="fc-tab" aria-hidden="true">Requirements Analysis</p>
+  <header class="cc-head">
+    <div class="cc-head__title">
+      <p class="case-head__en" lang="en">Warehouse Layout Process Digitization</p>
+      <h1 style="view-transition-name: title-1"><span class="nb">串聯營運與技術團隊</span>，<span class="nb">打造自動化佈局流程</span></h1>
+      <p class="case-head__sub">蝦皮店到店理貨中心｜每週 2,500+ 間門市的佈局作業</p>
+    </div>
+    <dl class="facts cc-facts">
+      <div><dt>角色</dt><dd>Business Intelligence &amp; Planning Intern</dd></div>
+      <div><dt>工具</dt><dd>Google Sheets、Apps Script、內部佈局最佳化工具</dd></div>
+    </dl>
+  </header>
+  <ul class="kpis" aria-label="成果數字" data-preview><li class="kpi"><span class="kpi__n">50%</span><span class="kpi__l">每週規劃時間減少</span></li><li class="kpi"><span class="kpi__n">24 項</span><span class="kpi__l">測試問題追蹤至解決</span></li><li class="kpi"><span class="kpi__n">1 小時</span><span class="kpi__l">每次模式切換節省</span></li><li class="kpi"><span class="kpi__n">10 月上線</span><span class="kpi__l">11.11 大促投入使用</span></li></ul>
+
+  <div class="cc-row cc-row--st">
+    <section class="cc-blk" id="s">
+      <h2 class="cc-label" lang="en">The Challenge</h2>
+      <p>團隊每週需為 2,500 多間店到店門市安排機器分揀工位，原有流程仰賴多張試算表人工整合資料，並隨營運變動手動調整公式；不同作業模式與例外規則也依賴 PM 和倉庫營運主管口頭交接，導致流程耗時且規則分散。BI team 因此計劃開發新佈局工具，將原有作業流程數位化。</p>
+    </section>
+    <section class="cc-blk" id="t">
+      <h2 class="cc-label" lang="en">My Role</h2>
+      <p>作為理貨中心營運端與 BI team 的主要對接窗口，將現場作業規則轉化為工具需求，並主導需求確認、測試驗證與上線導入。</p>
+    </section>
+  </div>
+
+  <section class="cc-blk" id="a">
+    <h2 class="cc-label" lang="en">What I Did</h2>
+    <ol class="tl" aria-label="專案時間軸"><li class="tl-step"><b data-preview><span class="tl-num">01</span>　<span lang="en">Requirements &amp; Process Design</span></b><ul class="tl-list"><li class="tl-d">訪談 Ops PM 與倉庫主管，梳理現行作業流程與例外情境，並設計跨配送模式共用工位等新配置規則，整理成需求文件與 BI team 確認。</li><li class="tl-d"><b>資料流程自動化：</b>使用 Google Apps Script 與試算表公式，串接多份資料建立每週佈局檔案，自動篩選並產出可直接匯入工具的 CSV，每週規劃時間減少 <strong>50%</strong>。<a class="figref" href="#fig1">（圖一）</a></li></ul></li><li class="tl-step"><b data-preview><span class="tl-num">02</span>　<span lang="en">Testing &amp; Issue Resolution</span></b><ul class="tl-list"><li class="tl-d">使用實際營運資料進行 12 週測試，驗證工具從路線分配到工位配置的處理結果。</li><li class="tl-d"><b>流程梳理與問題分析：</b>重新拆解工具的資料處理流程與判斷邏輯，透過不同輸入資料定位錯誤環節、測試相近情境，追蹤 <strong>24 項</strong>問題至解決，並與 BI team 討論程式邏輯改善方向。<a class="figref" href="#fig2">（圖二）</a></li></ul></li></ol>
+  </section>
+
+  <details class="deep" id="deep">
+    <summary>深入看：資料流程圖<span>圖一 前處理・圖二 工具內的處理規則</span></summary>
+    <p class="flow-hint">滑過或用 Tab 鍵移到方框，可放大看該步驟的細節。</p>
+    <div class="cc-flows">
+      <figure class="cc-fig" id="fig1">
+        <figcaption>圖一　前處理</figcaption>
+        <svg class="flow flow--steps" viewBox="0 0 508 382" role="list" aria-labelledby="t-f1"><title id="t-f1">圖一　前處理</title><defs><marker id="ah-f1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#4A382D"/></marker></defs>
+  <rect class="frame" x="4" y="82" width="260" height="234"/>
+  <text class="label label--frame" x="4" y="75">我建的選路線表</text>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 1／6 步：運輸組的門市資料，一般配送、隔日到貨各一份" data-n="1" data-total="6" data-t="運輸組的門市資料" data-s="一般配送、隔日到貨各一份">
+  <rect class="node" x="12" y="8" width="244" height="44"/>
+  <text class="label label--title" x="134" y="27" text-anchor="middle">運輸組的門市資料</text>
+  <text class="label label--muted" x="134" y="43" text-anchor="middle">一般配送、隔日到貨各一份</text>
+  <path class="edge" d="M134 52V88" marker-end="url(#ah-f1)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 2／6 步：彙整成路線層級，門市數、貨量、兩模式共用門市。補充：跨配送模式資料串接，同一門市在兩種模式的路線與貨量" data-n="2" data-total="6" data-t="彙整成路線層級" data-s="門市數、貨量、兩模式共用門市" data-st="跨配送模式資料串接" data-ss="同一門市在兩種模式的路線與貨量" data-frame="我建的選路線表">
+  <rect class="node" x="12" y="90" width="244" height="44"/>
+  <text class="label label--title" x="134" y="109" text-anchor="middle">彙整成路線層級</text>
+  <text class="label label--muted" x="134" y="125" text-anchor="middle">門市數、貨量、兩模式共用門市</text>
+  <path class="edge" d="M134 134V146" marker-end="url(#ah-f1)"/>
+  <rect class="node node--side" x="282" y="90" width="222" height="44"/>
+  <text class="label label--title" x="393" y="109" text-anchor="middle">跨配送模式資料串接</text>
+  <text class="label label--muted" x="393" y="125" text-anchor="middle">同一門市在兩種模式的路線與貨量</text>
+  <path class="edge" d="M256 112H280" marker-end="url(#ah-f1)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 3／6 步：挑 B 倉路線，必選路線先進，再挑兩模式共用門市。補充：依本週目標調整，極大化分揀產能、拉高貨量或留空維修" data-n="3" data-total="6" data-t="挑 B 倉路線" data-s="必選路線先進，再挑兩模式共用門市" data-st="依本週目標調整" data-ss="極大化分揀產能、拉高貨量或留空維修" data-frame="我建的選路線表">
+  <rect class="node" x="12" y="148" width="244" height="44"/>
+  <text class="label label--title" x="134" y="167" text-anchor="middle">挑 B 倉路線</text>
+  <text class="label label--muted" x="134" y="183" text-anchor="middle">必選路線先進，再挑兩模式共用門市</text>
+  <path class="edge" d="M134 192V204" marker-end="url(#ah-f1)"/>
+  <rect class="node node--side" x="282" y="148" width="222" height="44"/>
+  <text class="label label--title" x="393" y="167" text-anchor="middle">依本週目標調整</text>
+  <text class="label label--muted" x="393" y="183" text-anchor="middle">極大化分揀產能、拉高貨量或留空維修</text>
+  <path class="edge" d="M256 170H280" marker-end="url(#ah-f1)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 4／6 步：其餘路線歸 A 倉，兩倉門市清單同時產出。補充：資料完整性檢查，門市數、貨量、預估產能" data-n="4" data-total="6" data-t="其餘路線歸 A 倉" data-s="兩倉門市清單同時產出" data-st="資料完整性檢查" data-ss="門市數、貨量、預估產能" data-frame="我建的選路線表">
+  <rect class="node" x="12" y="206" width="244" height="44"/>
+  <text class="label label--title" x="134" y="225" text-anchor="middle">其餘路線歸 A 倉</text>
+  <text class="label label--muted" x="134" y="241" text-anchor="middle">兩倉門市清單同時產出</text>
+  <path class="edge" d="M134 250V262" marker-end="url(#ah-f1)"/>
+  <rect class="node node--side" x="282" y="206" width="222" height="44"/>
+  <text class="label label--title" x="393" y="225" text-anchor="middle">資料完整性檢查</text>
+  <text class="label label--muted" x="393" y="241" text-anchor="middle">門市數、貨量、預估產能</text>
+  <path class="edge" d="M256 228H280" marker-end="url(#ah-f1)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 5／6 步：資料前處理，轉成工具可讀格式，依縣市標北中南" data-n="5" data-total="6" data-t="資料前處理" data-s="轉成工具可讀格式，依縣市標北中南" data-frame="我建的選路線表">
+  <rect class="node" x="12" y="264" width="244" height="44"/>
+  <text class="label label--title" x="134" y="283" text-anchor="middle">資料前處理</text>
+  <text class="label label--muted" x="134" y="299" text-anchor="middle">轉成工具可讀格式，依縣市標北中南</text>
+  <path class="edge" d="M134 308V328" marker-end="url(#ah-f1)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 6／6 步：上傳 BI 佈局工具，每倉、每種配送各一份" data-n="6" data-total="6" data-t="上傳 BI 佈局工具" data-s="每倉、每種配送各一份">
+  <rect class="node" x="12" y="330" width="244" height="44"/>
+  <text class="label label--title" x="134" y="349" text-anchor="middle">上傳 BI 佈局工具</text>
+  <text class="label label--muted" x="134" y="365" text-anchor="middle">每倉、每種配送各一份</text>
+  </g></svg>
+      </figure>
+      <p class="cc-bridge"><span>進入工具</span><svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></p>
+      <figure class="cc-fig" id="fig2">
+        <figcaption>圖二　工具內的處理規則</figcaption>
+        <svg class="flow flow--steps" viewBox="0 0 508 408" role="list" aria-labelledby="t-f2"><title id="t-f2">圖二　工具內的處理規則</title><defs><marker id="ah-f2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#4A382D"/></marker></defs>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 1／7 步：格式與內容檢查，缺欄或資料錯誤就擋下" data-n="1" data-total="7" data-t="格式與內容檢查" data-s="缺欄或資料錯誤就擋下">
+  <rect class="node" x="12" y="8" width="244" height="44"/>
+  <text class="label label--title" x="134" y="27" text-anchor="middle">格式與內容檢查</text>
+  <text class="label label--muted" x="134" y="43" text-anchor="middle">缺欄或資料錯誤就擋下</text>
+  <path class="edge" d="M134 52V64" marker-end="url(#ah-f2)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 2／7 步：數位化機台平面圖，依現場最有效率的方式定擺放優先序。補充：標記每一格的屬性，延伸格、畸零地、柱旁、維修滑道" data-n="2" data-total="7" data-t="數位化機台平面圖" data-s="依現場最有效率的方式定擺放優先序" data-st="標記每一格的屬性" data-ss="延伸格、畸零地、柱旁、維修滑道">
+  <rect class="node" x="12" y="66" width="244" height="44"/>
+  <text class="label label--title" x="134" y="85" text-anchor="middle">數位化機台平面圖</text>
+  <text class="label label--muted" x="134" y="101" text-anchor="middle">依現場最有效率的方式定擺放優先序</text>
+  <path class="edge" d="M134 110V122" marker-end="url(#ah-f2)"/>
+  <rect class="node node--side" x="282" y="66" width="222" height="44"/>
+  <text class="label label--title" x="393" y="85" text-anchor="middle">標記每一格的屬性</text>
+  <text class="label label--muted" x="393" y="101" text-anchor="middle">延伸格、畸零地、柱旁、維修滑道</text>
+  <path class="edge" d="M256 88H280" marker-end="url(#ah-f2)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 3／7 步：為新業務門市設計分揀規則，例如店到家宅配門市" data-n="3" data-total="7" data-t="為新業務門市設計分揀規則" data-s="例如店到家宅配門市">
+  <rect class="node" x="12" y="124" width="244" height="44"/>
+  <text class="label label--title" x="134" y="143" text-anchor="middle">為新業務門市設計分揀規則</text>
+  <text class="label label--muted" x="134" y="159" text-anchor="middle">例如店到家宅配門市</text>
+  <path class="edge" d="M134 168V180" marker-end="url(#ah-f2)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 4／7 步：設計兩模式共用的工位配置，共用門市放同一格，依貨量加權定位。補充：減少切換配送模式的停機時間，省下近 1 小時整理時間" data-n="4" data-total="7" data-t="設計兩模式共用的工位配置" data-s="共用門市放同一格，依貨量加權定位" data-st="減少切換配送模式的停機時間" data-ss="省下近 1 小時整理時間">
+  <rect class="node" x="12" y="182" width="244" height="44"/>
+  <text class="label label--title" x="134" y="201" text-anchor="middle">設計兩模式共用的工位配置</text>
+  <text class="label label--muted" x="134" y="217" text-anchor="middle">共用門市放同一格，依貨量加權定位</text>
+  <path class="edge" d="M134 226V238" marker-end="url(#ah-f2)"/>
+  <rect class="node node--side" x="282" y="182" width="222" height="44"/>
+  <text class="label label--title" x="393" y="201" text-anchor="middle">減少切換配送模式的停機時間</text>
+  <text class="label label--muted" x="393" y="217" text-anchor="middle">省下近 1 小時整理時間</text>
+  <path class="edge" d="M256 204H280" marker-end="url(#ah-f2)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 5／7 步：分配目標與限制，各機台貨量平均，不超過容量。補充：可行性檢查，排不下就列出缺口、不執行" data-n="5" data-total="7" data-t="分配目標與限制" data-s="各機台貨量平均，不超過容量" data-st="可行性檢查" data-ss="排不下就列出缺口、不執行">
+  <rect class="node" x="12" y="240" width="244" height="44"/>
+  <text class="label label--title" x="134" y="259" text-anchor="middle">分配目標與限制</text>
+  <text class="label label--muted" x="134" y="275" text-anchor="middle">各機台貨量平均，不超過容量</text>
+  <path class="edge" d="M134 284V296" marker-end="url(#ah-f2)"/>
+  <rect class="node node--side" x="282" y="240" width="222" height="44"/>
+  <text class="label label--title" x="393" y="259" text-anchor="middle">可行性檢查</text>
+  <text class="label label--muted" x="393" y="275" text-anchor="middle">排不下就列出缺口、不執行</text>
+  <path class="edge" d="M256 262H280" marker-end="url(#ah-f2)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 6／7 步：依搬運距離與貨量排位，先依縣市分區，大貨量放最近出口" data-n="6" data-total="7" data-t="依搬運距離與貨量排位" data-s="先依縣市分區，大貨量放最近出口">
+  <rect class="node" x="12" y="298" width="244" height="44"/>
+  <text class="label label--title" x="134" y="317" text-anchor="middle">依搬運距離與貨量排位</text>
+  <text class="label label--muted" x="134" y="333" text-anchor="middle">先依縣市分區，大貨量放最近出口</text>
+  <path class="edge" d="M134 342V354" marker-end="url(#ah-f2)"/>
+  </g>
+  
+  <g class="fstep" tabindex="0" role="listitem" aria-label="第 7／7 步：結果自動驗證與跨倉編號銜接，逐項檢查規則，B 倉編號接續 A 倉" data-n="7" data-total="7" data-t="結果自動驗證與跨倉編號銜接" data-s="逐項檢查規則，B 倉編號接續 A 倉">
+  <rect class="node" x="12" y="356" width="244" height="44"/>
+  <text class="label label--title" x="134" y="375" text-anchor="middle">結果自動驗證與跨倉編號銜接</text>
+  <text class="label label--muted" x="134" y="391" text-anchor="middle">逐項檢查規則，B 倉編號接續 A 倉</text>
+  </g></svg>
+      </figure>
+    </div>
+    <div class="cc-figfoot">
+      <ul class="legend">
+        <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" fill="#F4EFE7" stroke="#4A382D"/></svg>主流程</li>
+        <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" fill="#F4EFE7" stroke="#4A382D"/></svg>補充說明</li>
+        <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" fill="none" stroke="#B7C4D8" stroke-width="1.5" stroke-dasharray="4 3"/></svg>我建的選路線表</li>
+      </ul>
+    </div>
+  </details>
+
+  <nav class="next cc-next" aria-label="案例導覽">
+    <a class="next__home" href="../folder-theme/index.html"><svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg>回首頁</a>
+    <a class="next__case" href="colega-ai-insights.html"><small>下一個案例</small><span><span class="next__title">從客戶數據與使用者回饋，提出 <span class="nb">20+ 項產品改善建議</span>並全數獲採用</span><svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span></a>
+  </nav>
+
+  <footer class="footnote">
+    <p>Tammy Li 作品集・<a href="../folder-theme/index.html">回首頁</a></p>
+    <span>1 / 4</span>
+  </footer>
+</main>
+
+<script src="../js/delight.js" defer></script>
+<script>
+(() => {
+  const deep = document.getElementById('deep');
+  const openFor = (hash) => { if (hash && deep.querySelector(hash) || hash === '#deep') deep.open = true; };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute('href'));
+  });
+  openFor(location.hash);
+})();
+</script>
+</body>
+</html>

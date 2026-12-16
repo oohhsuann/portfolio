@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tammy Li｜作品集</title>
+  <meta name="description" content="Tammy Li 的作品集：4 個案例，看我怎麼拆解問題、整理資料、做出判斷。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Instrument+Serif&family=Inter+Tight:wght@500;800&family=Cormorant+Garamond:wght@600&family=LXGW+WenKai+Mono+TC&family=Noto+Sans+TC:wght@400;500;900&display=swap">
+  <link rel="stylesheet" href="css/folder.css">
+</head>
+<body>
+<a class="skip" href="#cases">跳到案例</a>
+<h1 class="sr-only">Tammy Li 李庭萱</h1>
+
+<main class="desk">
+  <section class="desk__center" aria-label="About Tammy Li">
+    <div class="rig" style="--swing:0deg">
+      <div class="lanyard" aria-hidden="true"><span class="lanyard__strap"></span>
+        <svg class="lanyard__clip" viewBox="0 0 60 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="metal" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4A382D"/><stop offset=".28" stop-color="#F4EFE7"/><stop offset=".5" stop-color="#F4EFE7"/><stop offset=".72" stop-color="#F4EFE7"/><stop offset="1" stop-color="#4A382D"/></linearGradient>
+            <radialGradient id="rivet" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#F4EFE7"/><stop offset=".35" stop-color="#F4EFE7"/><stop offset="1" stop-color="#4A382D"/></radialGradient>
+          </defs>
+          <rect x="7" y="3" width="46" height="21" rx="5" fill="none" stroke="url(#metal)" stroke-width="4.5"/>
+          <path d="M10 5.5h40" stroke="#F4EFE7" stroke-opacity=".55" stroke-width="1"/>
+          <rect x="24" y="22" width="12" height="10" rx="2" fill="url(#metal)"/>
+          <ellipse cx="30" cy="37" rx="12" ry="8.5" fill="url(#rivet)"/>
+          <path d="M14 46h32l4 33H10z" fill="url(#metal)"/>
+          <path d="M18 49h4l-2 26h-3z" fill="#F4EFE7" fill-opacity=".6"/>
+          <circle cx="30" cy="60" r="4.5" fill="url(#rivet)" stroke="#4A382D" stroke-width=".8"/>
+          <rect x="3" y="77" width="54" height="9" rx="2.5" fill="url(#metal)"/>
+          <path d="M6 78.5h48" stroke="#F4EFE7" stroke-opacity=".7" stroke-width="1"/>
+          <rect x="3" y="85" width="54" height="1.2" fill="#4A382D" fill-opacity=".6"/>
+        </svg>
+      </div>
+      <button class="badge" type="button" aria-pressed="false" aria-describedby="flip-hint">
+        <span class="badge__inner">
+          <span class="badge__face badge__face--front">
+            <span class="idcard">
+              <span class="sr-only">Tammy Li</span>
+              <img class="idcard__photo" src="assets/me.jpg" alt="Tammy Li 的證件照" width="600" height="900">
+              <span class="idcard__title" aria-hidden="true"><span class="idcard__first">Tammy</span> <span class="idcard__last">Li</span></span>
+              <span class="idcard__line">Translating business needs into clear requirements, structured processes, and data-driven solutions.</span>
+              <span class="idcard__fields"><span class="field"><span class="field__v">Business Analysis</span></span><span class="field"><span class="field__v">Product &amp; Process Optimization</span></span><span class="field"><span class="field__v">Data-Driven Decision Making</span></span></span>
+              <span class="idcard__hint" aria-hidden="true">TAP TO FLIP</span>
+            </span>
+          </span>
+          <span class="badge__face badge__face--back" aria-hidden="true">
+            <span class="idcard">
+              <img class="idcard__photo idcard__photo--paris" src="assets/me-paris.jpg" alt="Tammy Li 在巴黎艾菲爾鐵塔前" width="600" height="900">
+              <span class="idcard__title" aria-hidden="true"><span class="idcard__first">Tammy</span> <span class="idcard__last">Li</span></span>
+              <span class="idcard__quote">Behind the details that make things work. Every single one.</span>
+              <span class="idcard__hint" aria-hidden="true">TAP TO FLIP</span>
+            </span>
+          </span>
+        </span>
+      </button>
+      <span class="sr-only" id="flip-hint">Press Enter to flip the badge.</span>
+    </div>
+
+    <div class="tearoff">
+      <p class="tearoff__head">Take what<br>you need</p>
+      <div class="tearoff__strips">
+        <button class="strip" type="button" data-action="copy" data-value="itstammy1ii@gmail.com" data-toast="Copied!" aria-label="Email：點擊複製 itstammy1ii@gmail.com">
+          <span class="strip__label">Email</span><span class="strip__val">itstammy1ii<wbr>@gmail.com</span>
+        </button>
+        <button class="strip" type="button" data-action="open" data-value="https://www.linkedin.com/in/tammy-li-944782321" data-toast="Opening LinkedIn" aria-label="LinkedIn：在新分頁開啟 Tammy Li 的 LinkedIn">
+          <span class="strip__label">LinkedIn</span><span class="strip__val">linkedin.com/<wbr>in/<wbr>tammy-li-944782321</span>
+        </button>
+        <button class="strip" type="button" data-action="download" data-value="../assets/resume.pdf" data-toast="Downloading" aria-label="Resume：點擊下載履歷 PDF">
+          <span class="strip__label">Resume</span><span class="strip__val">resume.pdf</span>
+        </button>
+      </div>
+      <p class="toast" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="desk__files" id="cases" aria-labelledby="projects-h">
+    <h2 class="sr-only" id="projects-h">Projects</h2>
+    <div class="files files--right">
+
+      <article class="folder" data-preview-src="../cases/shopee-weekly-layout.html" style="--front:#F4EFE7; --tab-p:.62">
+        <p class="folder__tab"><span>Requirements Analysis</span></p>
+        <div class="folder__back" aria-hidden="true"></div>
+        <div class="folder__papers"><div class="paper paper--photo"><div class="paper__fig"><svg class="flow" viewBox="0 0 644 266" preserveAspectRatio="xMidYMid meet" role="img" aria-label="行動縮圖：我在 PM／倉庫營運主管與 BI 工程師之間翻譯規格；專案生命週期 7 個步驟，分為開發前、驗證、上線"><rect x="24" y="18" width="170" height="58" fill="#F4EFE7" stroke="#4A382D" stroke-width="1"/><text class="label" x="109" y="42" text-anchor="middle" style="font-weight:700;font-size:14px;fill:#4A382D">PM／倉庫營運主管</text><text class="label" x="109" y="64" text-anchor="middle" style="font-size:12px;fill:#4A382D">說「營運語言」</text><rect x="237" y="18" width="170" height="58" fill="#F4EFE7" stroke="#5F0C2F" stroke-width="2"/><text class="label" x="322" y="44" text-anchor="middle" style="font-weight:700;font-size:17px;fill:#5F0C2F">我</text><text class="label" x="322" y="64" text-anchor="middle" style="font-size:12px;fill:#4A382D">把營運規則翻譯成工具規格</text><rect x="450" y="18" width="170" height="58" fill="#F4EFE7" stroke="#4A382D" stroke-width="1"/><text class="label" x="535" y="42" text-anchor="middle" style="font-weight:700;font-size:14px;fill:#4A382D">BI 工程師</text><text class="label" x="535" y="64" text-anchor="middle" style="font-size:12px;fill:#4A382D">說「技術語言」</text><path class="dr" d="M202 47H229M206 43 201 47l5 4M225 43 230 47l-5 4" fill="none" stroke="#4A382D" stroke-width="1.4"/><path class="dr" d="M415 47H442M419 43 414 47l5 4M438 43 443 47l-5 4" fill="none" stroke="#4A382D" stroke-width="1.4"/><path class="dr" d="M52 122H592" stroke="rgba(74,56,45,.3)" stroke-width="2"/><g class="pp"><circle cx="52" cy="122" r="11" fill="#F4EFE7" stroke="#B7C4D8" stroke-width="2"/><text class="label" x="52" y="126.5" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#4A382D">1</text></g><text class="label" x="52" y="155" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#4A382D">需求訪談</text><g class="pp"><circle cx="142" cy="122" r="11" fill="#F4EFE7" stroke="#B7C4D8" stroke-width="2"/><text class="label" x="142" y="126.5" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#4A382D">2</text></g><text class="label" x="142" y="155" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#4A382D">規格撰寫</text><g class="pp"><circle cx="232" cy="122" r="11" fill="#F4EFE7" stroke="#B7C4D8" stroke-width="2"/><text class="label" x="232" y="126.5" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#4A382D">3</text></g><text class="label" x="232" y="155" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#4A382D">與工程師對規格</text><g class="pp"><circle cx="322" cy="122" r="11" fill="#F4EFE7" stroke="#B7C4D8" stroke-width="2"/><text class="label" x="322" y="126.5" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#4A382D">4</text></g><text class="label" x="322" y="155" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#4A382D">測試資料準備</text><g class="pp"><circle cx="412" cy="122" r="11" fill="#B7C4D8" stroke="#B7C4D8" stroke-width="2"/><text class="label" x="412" y="126.5" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#F4EFE7">5</text></g><text class="label" x="412" y="155" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#4A382D">測試</text><g class="pp"><circle cx="502" cy="122" r="11" fill="#B7C4D8" stroke="#B7C4D8" stroke-width="2"/><text class="label" x="502" y="126.5" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#F4EFE7">6</text></g><text class="label" x="502" y="155" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#4A382D">問題追蹤</text><g class="pp"><circle cx="592" cy="122" r="11" fill="#4A382D" stroke="#4A382D" stroke-width="2"/><text class="label" x="592" y="126.5" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#F4EFE7">7</text></g><text class="label" x="592" y="155" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#4A382D">上線與交接</text><rect class="gr" x="12" y="172" width="350" height="5" fill="#B7C4D8"/><text class="label" x="12" y="194" style="font-size:12px;font-weight:700;fill:#4A382D">開發前</text><rect class="gr" x="372" y="172" width="170" height="5" fill="#B7C4D8"/><text class="label" x="372" y="194" style="font-size:12px;font-weight:700;fill:#4A382D">驗證</text><rect class="gr" x="552" y="172" width="80" height="5" fill="#4A382D"/><text class="label" x="552" y="194" style="font-size:12px;font-weight:700;fill:#4A382D">上線</text><rect x="24" y="214" width="596" height="34" fill="#F4EFE7"/><text class="label" x="322" y="236" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#4A382D">聽懂現場 → 寫清楚規格 → 讓工程師做對 → 驗證成果</text></svg></div></div></div>
+        <div class="folder__front">
+          <h3 class="folder__title"><a href="../cases/shopee-weekly-layout.html">將營運規則轉化為工具規格，推動佈局流程自動化</a></h3>
+          <p class="folder__sub">蝦皮店到店理貨中心｜每週 2,500+ 間門市的佈局作業</p>
+          <div class="folder__foot">
+            <p class="sticker">需求分析・流程設計・資料自動化・工具測試・專案管理</p>
+            <button class="folder__peek" type="button" aria-expanded="false">預覽</button><span class="folder__go">點我看專案細節<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span>
+          </div>
+          <a class="folder__pv" href="../cases/shopee-weekly-layout.html" tabindex="-1" aria-hidden="true"><span class="folder__pv-in"></span></a>
+        </div>
+        <svg class="binder" viewBox="0 0 60 92" aria-hidden="true"><path d="M18 30 13 76c-.6 6 3 10 7 10s7.6-4 7-10L24 34M42 30l5 46c.6 6-3 10-7 10s-7.6-4-7-10l3-42" fill="none" stroke="#F4EFE7" stroke-width="2.4" stroke-linecap="round"/><path d="M4 8h52l-4 30H8Z" fill="#4A382D"/><path d="M4 8h52v4H4Z" fill="#4A382D"/><path d="M10 34h40" stroke="#4A382D" stroke-width="2"/></svg>
+      </article>
+
+      <article class="folder" data-preview-src="../cases/beleaf-hackathon.html" style="--front:#F4EFE7; --tab-p:0">
+        <p class="folder__tab folder__tab--long"><span>UI/UX Design &amp; Rapid Prototyping</span></p>
+        <div class="folder__back" aria-hidden="true"></div>
+        <div class="folder__papers"><div class="paper paper--phones"><div class="paper__fig"><img src="assets/beleaf-eco-score.jpg" alt="BeLeaf Demo：Eco-Score 會員集點頁" width="260" height="520" loading="lazy"><img src="assets/beleaf-product.jpg" alt="BeLeaf Demo：產品履歷頁" width="260" height="520" loading="lazy"></div></div></div>
+        <div class="folder__front">
+          <h3 class="folder__title"><a href="../cases/beleaf-hackathon.html">將永續供應鏈概念轉化為可操作的產品原型</a></h3>
+          <p class="folder__sub">BeLeaf｜快時尚跨品牌永續平台</p>
+          <p class="folder__result">晉級 Erupture Global Hackathon 亞洲區決賽｜NCCU Maker 第二名｜3 小時以 AI 做出 Demo</p>
+          <div class="folder__foot">
+            <p class="sticker">UI/UX・原型設計・AI 協作</p>
+            <button class="folder__peek" type="button" aria-expanded="false">預覽</button><span class="folder__go">點我看專案細節<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span>
+          </div>
+          <a class="folder__pv" href="../cases/beleaf-hackathon.html" tabindex="-1" aria-hidden="true"><span class="folder__pv-in"></span></a>
+        </div>
+        <svg class="binder" viewBox="0 0 60 92" aria-hidden="true"><path d="M18 30 13 76c-.6 6 3 10 7 10s7.6-4 7-10L24 34M42 30l5 46c.6 6-3 10-7 10s-7.6-4-7-10l3-42" fill="none" stroke="#F4EFE7" stroke-width="2.4" stroke-linecap="round"/><path d="M4 8h52l-4 30H8Z" fill="#4A382D"/><path d="M4 8h52v4H4Z" fill="#4A382D"/><path d="M10 34h40" stroke="#4A382D" stroke-width="2"/></svg>
+      </article>
+
+      
+
+    </div>
+    <div class="files files--left">
+
+      <article class="folder" data-preview-src="../cases/colega-ai-insights.html" style="--front:#F4EFE7; --tab-p:.86">
+        <p class="folder__tab"><span>Data-Driven Marketing</span></p>
+        <div class="folder__back" aria-hidden="true"></div>
+        <div class="folder__papers"><div class="paper paper--photo"><div class="paper__fig"><svg class="flow" viewBox="0 0 644 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="流程圖示意（佔位）"><defs><marker id="ah-c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#4A382D"/></marker></defs><rect class="node" x="28" y="117" width="104" height="46"/><rect class="bar" x="40" y="132" width="68" height="5"/><rect class="bar" x="40" y="143" width="50" height="5"/><path class="edge" d="M132 140H166" marker-end="url(#ah-c)"/><rect class="node" x="168" y="117" width="104" height="46"/><rect class="bar" x="180" y="132" width="68" height="5"/><rect class="bar" x="180" y="143" width="50" height="5"/><path class="edge" d="M272 140H306" marker-end="url(#ah-c)"/><path class="decision" d="M338 112 366 140 338 168 310 140Z"/><path class="edge" d="M338 112V72H410" marker-end="url(#ah-c)"/><path class="edge" d="M338 168V208H410" marker-end="url(#ah-c)"/><rect class="node" x="412" y="49" width="104" height="46"/><rect class="bar" x="424" y="64" width="68" height="5"/><rect class="bar" x="424" y="75" width="50" height="5"/><rect class="node" x="412" y="185" width="104" height="46"/><rect class="bar" x="424" y="200" width="68" height="5"/><rect class="bar" x="424" y="211" width="50" height="5"/><path class="edge" d="M516 72H560V128H572" marker-end="url(#ah-c)"/><path class="edge" d="M516 208H560V152H572" marker-end="url(#ah-c)"/><rect class="node" x="574" y="117" width="42" height="46"/><rect class="bar" x="586" y="132" width="18" height="5"/><rect class="bar" x="586" y="143" width="12" height="5"/></svg>
+            <span class="figure-flag">流程圖佔位</span></div><svg class="paperclip" viewBox="0 0 64 20" aria-hidden="true"><path d="M60 6.5H10a6 6 0 0 0 0 12h46a3.8 3.8 0 0 0 0-7.6H14" fill="none" stroke="#4A382D" stroke-width="2.2" stroke-linecap="round"/><path d="M60 6.5H10" fill="none" stroke="#F4EFE7" stroke-width=".8" stroke-linecap="round"/></svg></div></div>
+        <div class="folder__front">
+          <h3 class="folder__title"><a href="../cases/colega-ai-insights.html">從客戶數據與使用者回饋，提出 20+ 項產品改善建議並全數獲採用</a></h3>
+          <p class="folder__sub">Colega AI｜B2B AI 社群經營工具</p>
+          <div class="folder__foot">
+            <p class="sticker">數據分析・客戶洞察・產品回饋</p>
+            <button class="folder__peek" type="button" aria-expanded="false">預覽</button><span class="folder__go">點我看專案細節<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span>
+          </div>
+          <a class="folder__pv" href="../cases/colega-ai-insights.html" tabindex="-1" aria-hidden="true"><span class="folder__pv-in"></span></a>
+        </div>
+        
+      </article>
+      <article class="folder folder--threads" data-preview-src="../cases/threads-content-strategy.html" style="--front:#F4EFE7; --tab-p:.94">
+        <p class="folder__tab"><span>Content Strategy</span></p>
+        <div class="folder__back" aria-hidden="true"></div>
+        <div class="folder__papers"><div class="paper paper--photo paper--tstat"><div class="paper__fig"><img src="assets/threads-food-stats.jpg" alt="美食帳號數據：單篇最高瀏覽 131K、單篇分享 2,107、30 天觸及人數 30K" width="800" height="600" loading="lazy"></div></div><div class="paper paper--photo paper--tpost"><div class="paper__fig paper__crop"><img class="crop-top" src="assets/threads-food-post.jpg" alt="美食帳號貼文：oo_yumyum，台北咖啡廳，5/14/25" width="802" height="1240" loading="lazy"><img class="crop-bot" src="assets/threads-food-post.jpg" alt="貼文互動：2.4K 個讚、22 則留言、331 次轉發、2.1K 次分享" width="802" height="1240" loading="lazy"></div></div></div>
+        <div class="folder__front">
+          <h3 class="folder__title"><a href="../cases/threads-content-strategy.html">以數據追蹤內容表現，優化社群成長策略</a></h3>
+          <p class="folder__sub">Threads｜交換生活與美食內容經營</p>
+          <p class="folder__result">個人帳號累計 68 萬次瀏覽｜系列首篇貼文的追蹤轉換率達過往貼文平均的 20 倍</p>
+          <div class="folder__foot">
+            <p class="sticker">數據分析・成效追蹤・內容策略</p>
+            <button class="folder__peek" type="button" aria-expanded="false">預覽</button><span class="folder__go">點我看專案細節<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span>
+          </div>
+          <a class="folder__pv" href="../cases/threads-content-strategy.html" tabindex="-1" aria-hidden="true"><span class="folder__pv-in"></span></a>
+        </div>
+        
+      </article>
+      <article class="folder" data-preview-src="../cases/service-quality-analysis.html" style="--front:#F4EFE7; --tab-p:.3">
+        <p class="folder__tab"><span>Data Analysis</span></p>
+        <div class="folder__back" aria-hidden="true"></div>
+        <div class="folder__papers"><div class="paper paper--photo"><div class="paper__fig"><svg class="flow" viewBox="0 0 644 266" preserveAspectRatio="xMidYMid meet" role="img" aria-label="圖一縮圖：Key Drivers of Perceived Service Quality，Accessibility 0.41、Reliability 0.38、Responsiveness 0.31、Tangibles 0.01（not significant）"><text x="20" y="38" font-size="25" font-weight="700" fill="#4A382D">Key Drivers of Perceived Service Quality</text><line x1="298" x2="298" y1="62" y2="250" stroke="#4A382D" stroke-opacity=".15"/><line x1="364" x2="364" y1="62" y2="250" stroke="#4A382D" stroke-opacity=".15"/><line x1="430" x2="430" y1="62" y2="250" stroke="#4A382D" stroke-opacity=".15"/><line x1="496" x2="496" y1="62" y2="250" stroke="#4A382D" stroke-opacity=".15"/><line x1="562" x2="562" y1="62" y2="250" stroke="#4A382D" stroke-opacity=".15"/><text x="220" y="92" font-size="23" text-anchor="end" fill="#4A382D">Accessibility</text><rect x="232" y="70" width="271" height="30" rx="3" fill="#5F0C2F"/><text x="513" y="93" font-size="23" font-weight="700" fill="#4A382D">0.41</text><text x="220" y="138" font-size="23" text-anchor="end" fill="#4A382D">Reliability</text><rect x="232" y="116" width="251" height="30" rx="3" fill="#5F0C2F"/><text x="493" y="139" font-size="23" font-weight="700" fill="#4A382D">0.38</text><text x="220" y="184" font-size="23" text-anchor="end" fill="#4A382D">Responsiveness</text><rect x="232" y="162" width="205" height="30" rx="3" fill="#5F0C2F"/><text x="447" y="185" font-size="23" font-weight="700" fill="#4A382D">0.31</text><text x="220" y="230" font-size="23" text-anchor="end" fill="#4A382D">Tangibles</text><rect x="232" y="208" width="7" height="30" rx="3" fill="#4A382D" fill-opacity=".22"/><text x="249" y="231" font-size="23" font-weight="700" fill="#4A382D">0.01</text><line x1="232" x2="232" y1="62" y2="250" stroke="#4A382D" stroke-width="1.5"/></svg></div></div></div>
+        <div class="folder__front">
+          <h3 class="folder__title"><a href="../cases/service-quality-analysis.html">用問卷數據找出影響顧客滿意度與忠誠度的服務因素</a></h3>
+          <p class="folder__sub">物理治療診所｜203 份顧客問卷分析</p>
+          <p class="folder__result">預約便利性、準時、員工回應是服務品質的顯著預測因子｜提出優先改善建議</p>
+          <div class="folder__foot">
+            <p class="sticker">R・數據分析・迴歸分析・商業建議</p>
+            <button class="folder__peek" type="button" aria-expanded="false">預覽</button><span class="folder__go">點我看專案細節<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span>
+          </div>
+          <a class="folder__pv" href="../cases/service-quality-analysis.html" tabindex="-1" aria-hidden="true"><span class="folder__pv-in"></span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Tammy Li</span>
+</footer>
+<script src="js/folder.js" defer></script>
+</body>
+</html>

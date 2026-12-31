@@ -111,6 +111,7 @@ body { background: var(--desk) var(--grain-light); background-color: #4A382D; co
 .mini .lab--ex { fill: var(--paper); font-weight: 700; }
 .mini .lab--fd { fill: var(--crinkle); font-weight: 700; }
 .mini .note { font-weight: 700; fill: var(--paper); paint-order: stroke; stroke: var(--grid); stroke-width: 4px; }
+.c5-foot { margin-top: var(--s5); padding-bottom: 0; }
 .sheet__meta {
   position: absolute; right: 0; bottom: 100%; height: 42px; margin: 0;
   display: flex; align-items: center;
@@ -160,11 +161,11 @@ body { background: var(--desk) var(--grain-light); background-color: #4A382D; co
 
   <div class="c5-cols">
     <section class="c5-col c5-col--main" aria-labelledby="h-follow">
-      <h2 id="h-follow" data-preview>提高轉換率</h2>
+      <h2 id="h-follow">提高轉換率</h2>
       <div class="c5-cells">
         <div class="c5-cell">
           <h3>發現｜荷蘭交換生活帳號</h3>
-          <span class="c5-big" data-preview>126 倍</span>
+          <span class="c5-big" data-preview data-pv-label="追蹤轉換率：雅思系列第一篇，對比瀏覽量最高的心情文">126 倍</span>
           <div class="c5-cell__text"><p>雅思準備系列第一篇的轉換率，是交換生活心情文的 126 倍。</p></div>
           <table class="c5-table">
             <thead><tr><th scope="col">貼文</th><th scope="col">瀏覽數</th><th scope="col">追蹤數</th><th scope="col">轉換率</th></tr></thead>
@@ -177,7 +178,7 @@ body { background: var(--desk) var(--grain-light); background-color: #4A382D; co
         </div>
         <div class="c5-cell">
           <h3>應用｜美食帳號</h3>
-          <span class="c5-big" data-preview>提升 20 倍</span>
+          <span class="c5-big" data-preview data-pv-label="追蹤轉換率：咖啡廳系列第一篇，對比先前 13 篇的平均">提升 20 倍</span>
           <div class="c5-cell__text"><p>將交換帳號的觀察延伸到美食帳號：</p>
             <p>→ 推出咖啡廳推薦系列，並在第一篇預告後續每週分享兩間咖啡廳，讓讀者知道未來還有什麼內容值得期待。</p>
             <p>系列第一篇的轉換率，約為先前 13 篇貼文平均值的 20 倍。</p></div>
@@ -192,10 +193,10 @@ body { background: var(--desk) var(--grain-light); background-color: #4A382D; co
       </div>
     </section>
     <section class="c5-col c5-col--side" aria-labelledby="h-reach">
-      <h2 id="h-reach" data-preview>提高內容瀏覽</h2>
+      <h2 id="h-reach">提高內容瀏覽</h2>
       <div class="c5-cell">
         <h3>格式調整｜2026/11 起</h3>
-        <span class="c5-big" data-preview>450 → 31,093</span>
+        <span class="c5-big" data-preview data-pv-label="單篇瀏覽數：改版前最低，到改版後最高">450 → 31,093</span>
         <p>改版前主文最低 450 次瀏覽，改版後最高 31,093 次。</p>
         <p><b>觀察到的變化：</b>Threads 熱門貼文轉向短文和明確的開頭鉤子，所以我把內容拆開呈現。</p>
         <ul><li>改版前：主文放入完整資訊</li><li>改版後：短 hook 主文＋完整資訊放在置頂留言</li></ul>
@@ -218,6 +219,15 @@ body { background: var(--desk) var(--grain-light); background-color: #4A382D; co
       </figure>
     </section>
   </div>
+
+  <nav class="next cc-next" aria-label="案例導覽">
+    <a class="next__home" href="../folder-theme/index.html"><svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg>回首頁</a>
+    <a class="next__case" href="beleaf-hackathon.html"><small>下一個案例</small><span><span class="next__title">把<span class="nb">商業概念</span>做成<span class="nb">可操作的產品原型</span></span><svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span></a>
+  </nav>
+  <footer class="footnote c5-foot">
+    <p>Tammy Li 作品集・<a href="../folder-theme/index.html">回首頁</a></p>
+    <span>3 / 5</span>
+  </footer>
 
   </article>
 </main>

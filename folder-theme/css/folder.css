@@ -371,6 +371,8 @@ a { color: inherit; }
 .folder__pv-in .pv-num { font-family: var(--heavy); font-weight: 900; font-size: 1.6em; line-height: 1.15; color: var(--grid); font-variant-numeric: tabular-nums; }
 .folder__pv-in .pv-stat.is-ns .pv-num { color: var(--ink); font-weight: 500; }
 .folder__pv-in .pv-lab { font-size: .78em; line-height: 1.35; color: var(--ink); }
+.folder--threads .pv-stat { flex: 0 0 100%; }
+.folder--threads .pv-lab { margin-top: .2em; font-size: .92em; }
 .folder__pv-in .kpi__l { display: block; margin-top: .2em; font-size: .78em; line-height: 1.35; color: var(--ink); }
 .folder__peek { display: none; }
 @media (hover: none) {

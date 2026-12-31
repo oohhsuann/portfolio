@@ -218,7 +218,7 @@
         try { ok = (await fetch(value, { method: "HEAD" })).ok; } catch {}
         if (!ok) { showToast("Resume coming soon"); return; }
         const a = document.createElement("a");
-        a.href = value; a.download = "Tammy-Li-Resume.pdf";
+        a.href = value; a.download = "resume.pdf";
         document.body.appendChild(a); a.click(); a.remove();
         tear(strip);
         showToast(msg);

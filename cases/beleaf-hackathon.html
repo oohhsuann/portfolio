@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把商業概念做成可操作的產品原型｜Tammy Li</title>
+  <meta name="description" content="BeLeaf｜快時尚跨品牌永續平台">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+
+<style>
+.a-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); align-items: start; }
+.a-grid .cc-steps { grid-template-columns: minmax(0, 1fr); }
+.a-grid .cc-steps li:nth-child(2) { padding-top: var(--s2); }
+.a-grid .cc-steps li { line-height: 1.65; padding-bottom: var(--s2); }
+.a-grid .cc-steps li:first-child { padding-top: 0; }
+.demo { margin: 0; }
+.phones { display: flex; gap: var(--s4); }
+.phone-fig { margin: 0; width: min-content; }
+.phone-fig .cap-note { display: block; }
+.phone-fig figcaption { font-size: 13px; color: var(--ink-2); padding-top: var(--s2); text-align: center; }
+.phone { --k: .6; padding: 8px; background: var(--ink); border-radius: 26px; }
+.phone__screen {
+  width: calc(390px * var(--k)); height: calc(780px * var(--k));
+  overflow: hidden; border-radius: 18px; background: #F4EFE7;
+}
+.phone__screen iframe {
+  display: block; width: 390px; height: 780px; border: 0;
+  transform: scale(var(--k)); transform-origin: 0 0;
+}
+.demo__actions { margin-top: var(--s2); display: flex; justify-content: center; }
+.demo__actions .btn:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--paper); }
+.demo__actions .btn .icon { width: 16px; height: 16px; }
+.cc-head { grid-template-columns: minmax(0, 1fr); }
+.a-grid { grid-template-rows: auto 1fr; row-gap: 0; }
+.a-grid .cc-steps { grid-column: 1; grid-row: 1; }
+.a-grid .demo { grid-column: 2; grid-row: 1 / span 2; }
+.a-bg { grid-column: 1; grid-row: 2; padding-top: 50px; }
+#a .cc-label { font-size: calc(var(--fs-block, 18px) + 6px); }
+.a-bg .cc-label { border-top: 0; padding-top: 0; margin-bottom: var(--s1); }
+.a-grid .cc-steps li { display: block; }
+.a-grid .cc-steps li::before { content: none; }
+.a-grid .cc-steps b { display: block; color: var(--grid, var(--ink)); }
+.step-num { color: var(--grid, var(--ink)); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .a-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--s5); }
+  .a-grid .cc-steps, .a-grid .demo, .a-bg { grid-column: auto; grid-row: auto; }
+  .a-bg { border-top: 1px solid var(--rule); padding-top: 50px; }
+  .demo { justify-self: center; }
+}
+@media (max-width: 560px) {
+  .phones { flex-direction: column; align-items: center; gap: var(--s5); }
+}
+</style>
+<link rel="stylesheet" href="../css/folder-case.css">
+</head>
+<body>
+<a class="skip" href="#a">跳到內容</a>
+<main class="page cc case-type">
+  <p class="fc-tab" aria-hidden="true">UI/UX Design &amp; Rapid Prototyping</p>
+  <header class="cc-head">
+    <div class="cc-head__title">
+      <h1 style="view-transition-name: title-4">把<span class="nb">商業概念</span>做成<span class="nb">可操作的產品原型</span></h1>
+      <p class="case-head__sub">BeLeaf｜快時尚跨品牌永續平台</p>
+    </div>
+  </header>
+
+  <section class="cc-blk" id="a">
+    <h2 class="cc-label" lang="en">What I Delivered</h2>
+    <div class="a-grid">
+      <ol class="star-steps cc-steps"><li><b data-preview><span class="step-num">1</span>　設計消費者端核心功能</b><span>獨立設計產品履歷頁，呈現產地、碳足跡、驗證機構與供應鏈時間軸；以及 Eco-Score 會員集點頁，呈現累積進度、會員等級與折抵機制。整合團隊意見，串聯「掃描 QR Code → 查看產品履歷 → 累積點數」的操作流程。</span></li><li><b data-preview><span class="step-num">2</span>　善用 AI 加速產品原型開發</b><span>先規劃頁面架構、功能與互動流程，再運用 Cursor 輔助生成 HTML 程式碼，透過指令調整與反覆測試，在 3 小時內完成手機版互動 Demo。</span></li><li><b data-preview><span class="step-num">3</span>　設計現場體驗方式</b><span>將 Demo QR Code 印製於衣服吊牌小卡，讓評審掃碼後直接透過手機操作，體驗平台功能與使用流程。</span></li><li><b data-preview><span class="step-num">4</span>　以英文進行決賽簡報</b><span>於 Erupture Global Hackathon 亞洲區決賽以英文 Pitch，向評審介紹 BeLeaf 的商業概念與產品設計。</span></li></ol>
+      <div class="demo" style="view-transition-name: fig-4">
+        <div class="phones">
+          <figure class="phone-fig">
+            <div class="phone"><div class="phone__screen">
+              <iframe src="../beleaf-demo/index.html" title="BeLeaf demo：Eco-Score 會員集點頁（可點擊試用）" loading="lazy"></iframe>
+            </div></div>
+            <figcaption>BeLeaf Demo：Eco-Score 會員集點頁<span class="cap-note">（可點擊試用）</span></figcaption>
+          </figure>
+          <figure class="phone-fig">
+            <div class="phone"><div class="phone__screen">
+              <iframe src="../beleaf-demo/product.html" title="BeLeaf demo：產品履歷頁（可滑動試用）" loading="lazy"></iframe>
+            </div></div>
+            <figcaption>BeLeaf Demo：產品履歷頁<span class="cap-note">（可滑動試用）</span></figcaption>
+          </figure>
+        </div>
+        <div class="demo__actions">
+          <a class="btn" href="../beleaf-demo/index.html" target="_blank" rel="noopener">在新視窗打開 Demo<svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v4h-9v-9h4"/></svg></a>
+        </div>
+      </div>
+      <section class="cc-blk a-bg" id="bg">
+        <h3 class="cc-label" lang="en">Project Background</h3>
+        <p>快時尚集團旗下品牌各自推動永續行動，卻缺乏跨品牌整合，消費者也不容易取得產品的永續資訊。因此，團隊提出 BeLeaf，整合旗下品牌的永續資訊，讓消費者透過產品履歷了解產品背景，並透過 Eco-Score 會員機制累積消費回饋。最終，所有評審皆於現場掃碼操作 Demo；BeLeaf 獲得 NCCU Maker 第二名，並入選 Erupture Global Hackathon 2025 全國前 20，晉級亞洲區決賽。</p>
+      </section>
+    </div>
+  </section>
+
+  <nav class="next cc-next" aria-label="案例導覽">
+    <a class="next__home" href="../folder-theme/index.html"><svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg>回首頁</a>
+    <a class="next__case" href="service-quality-analysis.html" hreflang="en"><small>下一個案例</small><span><span class="next__title" lang="en">Turning Patient Survey Data into Service Priorities</span><svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span></a>
+  </nav>
+
+  <footer class="footnote">
+    <p>Tammy Li 作品集・<a href="../folder-theme/index.html">回首頁</a></p>
+    <span>3 / 4</span>
+  </footer>
+</main>
+
+<script src="../js/delight.js" defer></script>
+<script>
+(() => {
+  const css = `
+    .container { margin-left: 0 !important; margin-right: 0 !important; max-width: none !important; border-radius: 0 !important; }
+    .summary { box-sizing: border-box; max-width: none !important; border-radius: 0 !important; padding-left: 16px !important; padding-right: 16px !important; }
+  `;
+  const fit = (f) => {
+    try {
+      const d = f.contentDocument;
+      if (!d || !d.head || d.getElementById('phone-fit')) return;
+      const st = d.createElement('style');
+      st.id = 'phone-fit';
+      st.textContent = css + (d.querySelector('.summary') ? '.container { padding-left: 0 !important; padding-right: 0 !important; }' : '');
+      d.head.appendChild(st);
+    } catch (e) {  }
+  };
+  document.querySelectorAll('.phone__screen iframe').forEach((f) => {
+    f.addEventListener('load', () => fit(f));
+    fit(f);
+  });
+})();
+</script>
+</body>
+</html>

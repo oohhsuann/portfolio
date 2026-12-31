@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>集點進度</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #e0ffe7 0%, #f6fefb 100%);
+      font-family: 'Noto Sans TC', Arial, sans-serif;
+      color: #256029;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 32px 12px 24px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .title {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 0.5em;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #256029 30%, #4ade80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+    .progress-area {
+      margin: 32px 0 16px 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .progress-label {
+      font-size: 1.1em;
+      color: #256029;
+      margin-bottom: 8px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    .summary {
+      background: rgba(255,255,255,0.85);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #b5e0c755;
+      padding: 18px 20px;
+      font-size: 1em;
+      margin: 18px 0 0 0;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      line-height: 1.7;
+    }
+    .barcode-area {
+      margin: 32px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .barcode-area img {
+      width: 220px;
+      height: 50px;
+      margin-bottom: 6px;
+    }
+    .barcode-num {
+      font-size: 1.1em;
+      letter-spacing: 2px;
+      color: #222;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 32px;
+      color: #256029;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.1em;
+      background: #e6f4ea;
+      border-radius: 16px;
+      padding: 10px 28px;
+      box-shadow: 0 2px 8px #b5e0c755;
+      transition: background 0.2s;
+    }
+    .back-btn:hover {
+      background: #b5e0c7;
+    }
+    .resume-btn {
+      display: inline-block;
+      margin-top: 32px;
+      background: linear-gradient(90deg, #4ade80 0%, #256029 100%);
+      color: #fff;
+      font-size: 1.2em;
+      font-weight: bold;
+      border: none;
+      border-radius: 24px;
+      padding: 14px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 2px 8px #4ade8055;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .resume-btn:hover {
+      background: linear-gradient(90deg, #256029 0%, #4ade80 100%);
+      box-shadow: 0 6px 24px #4ade8055;
+    }
+    @media (max-width: 480px) {
+      .container { padding: 18px 2vw 12px 2vw; }
+      .title { font-size: 1.1em; }
+      .summary { font-size: 0.98em; padding: 12px 6px; }
+      .barcode-area img { width: 70vw; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">🌱 會員集點進度</div>
+    <div class="progress-area">
+      <div class="progress-label">距離銀色會員還差 <b>500元</b></div>
+      <svg id="pieChart" width="260" height="260" viewBox="0 0 260 260" style="filter: drop-shadow(0 4px 16px #b5e0c7aa);">
+        
+        <circle cx="130" cy="130" r="110" fill="none" stroke="#e0e0e0" stroke-width="24"/>
+        
+        <defs>
+          <linearGradient id="pieGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4ade80"/>
+            <stop offset="100%" stop-color="#256029"/>
+          </linearGradient>
+        </defs>
+        <circle id="pieArc" cx="130" cy="130" r="110" fill="none" stroke="url(#pieGradient)" stroke-width="24" stroke-linecap="round"
+          stroke-dasharray="691.15" stroke-dashoffset="691.15" transform="rotate(-90 130 130)"/>
+        
+        <circle cx="130" cy="130" r="86" fill="#f6fefb"/>
+        
+        <text x="130" y="120" text-anchor="middle" font-size="2.4em" fill="#256029" font-weight="bold">1500</text>
+        <text x="130" y="150" text-anchor="middle" font-size="1.2em" fill="#256029" font-weight="500">/ 2000</text>
+        <text x="130" y="175" text-anchor="middle" font-size="1em" fill="#4ade80" font-weight="bold">累積消費</text>
+      </svg>
+    </div>
+    <div class="summary">
+      <b>今年已省下...排放</b><br>
+      金色會員滿250元折抵20元<br>
+      銀色會員滿250元折抵10元<br>
+      銅色會員滿250元折抵5元
+    </div>
+    <div class="barcode-area">
+      <img src="https://barcode.tec-it.com/barcode.ashx?data=123456789012&code=EAN13&translate-esc=off" alt="條碼"/>
+      <div class="barcode-num">12 1234 5678 9012 +</div>
+    </div>
+    <a class="resume-btn" href="product.html">查看產品履歷</a>
+    
+  </div>
+  <script>
+    const current = 1500;
+    const total = 2000;
+    const radius = 110;
+    const circumference = 2 * Math.PI * radius;
+    const percent = Math.min(current / total, 1);
+    let progress = 0;
+    const pieArc = document.getElementById('pieArc');
+    function animatePie() {
+      if (progress < percent) {
+        progress += 0.01;
+        if (progress > percent) progress = percent;
+        pieArc.setAttribute('stroke-dashoffset', circumference * (1 - progress));
+        requestAnimationFrame(animatePie);
+      } else {
+        pieArc.setAttribute('stroke-dashoffset', circumference * (1 - percent));
+      }
+    }
+    pieArc.setAttribute('stroke-dasharray', circumference);
+    pieArc.setAttribute('stroke-dashoffset', circumference);
+    animatePie();
+  </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>BeLeaf｜永續快時尚產品履歷</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0ffe7 0%, #f6fefb 100%);
+      color: #256029;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2em auto;
+      padding: 2em 2.5em;
+      background: rgba(255,255,255,0.7);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px 0 rgba(39,174,96,0.15);
+      backdrop-filter: blur(8px);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.2em;
+      letter-spacing: 2px;
+      margin-bottom: 0.5em;
+      background: linear-gradient(90deg, #256029 30%, #4ade80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 1.5em;
+    }
+    .tag {
+      background: #e6f4ea;
+      color: #256029;
+      border-radius: 12px;
+      padding: 6px 18px;
+      font-size: 1em;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #b5e0c755;
+      transition: background 0.2s, color 0.2s;
+    }
+    ul.info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2em 0;
+    }
+    ul.info-list li {
+      margin-bottom: 0.7em;
+      font-size: 1.08em;
+    }
+    hr {
+      border: none;
+      border-top: 2px solid #b5e0c7;
+      margin: 2em 0;
+    }
+    .product-section {
+      display: flex;
+      align-items: flex-start;
+      gap: 2em;
+      margin-bottom: 1.5em;
+    }
+    .product-section img {
+      max-width: 180px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px #b5e0c755;
+      object-fit: cover;
+    }
+    .timeline-outer {
+      position: relative;
+      margin: 2em 0 2em 0;
+      padding-left: 0;
+    }
+    .timeline {
+      position: relative;
+      margin-left: 0;
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5em;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 32px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #4ade80 0%, #b5e0c7 100%);
+      border-radius: 2px;
+      z-index: 0;
+    }
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      z-index: 1;
+    }
+    .timeline-icon {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0ffe7 60%, #b5e0c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      box-shadow: 0 2px 12px #b5e0c755;
+      margin-right: 1.5em;
+      border: 2.5px solid #4ade80;
+      transition: transform 0.2s;
+    }
+    .timeline-item:hover .timeline-icon {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 6px 24px #4ade8055;
+    }
+    .timeline-content {
+      background: rgba(255,255,255,0.85);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #b5e0c755;
+      padding: 1.2em 1.5em;
+      min-width: 0;
+      flex: 1;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    .timeline-item:hover .timeline-content {
+      box-shadow: 0 8px 32px #4ade8055;
+    }
+    .timeline-location {
+      font-weight: bold;
+      font-size: 1.1em;
+      color: #256029;
+      margin-bottom: 0.2em;
+    }
+    .timeline-date {
+      font-size: 0.98em;
+      color: #4ade80;
+      margin-bottom: 0.5em;
+      font-weight: bold;
+    }
+    .timeline-detail {
+      margin-bottom: 0.2em;
+      font-size: 1.05em;
+    }
+    .timeline-detail b {
+      color: #256029;
+      font-weight: 700;
+      margin-right: 0.2em;
+    }
+    h2 {
+      font-size: 1.3em;
+      margin-top: 2em;
+      margin-bottom: 0.7em;
+      letter-spacing: 1px;
+      color: #256029;
+      background: linear-gradient(90deg, #4ade80 0%, #256029 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    .section {
+      margin-bottom: 2em;
+    }
+    .footer {
+      text-align: center;
+      color: #256029;
+      margin-top: 2.5em;
+      font-size: 1.1em;
+      opacity: 0.85;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .container { padding: 0.5em 5vw; }
+      h1 { font-size: 1.3em; }
+      .tag { font-size: 0.95em; padding: 4px 10px; }
+      ul.info-list li { font-size: 1em; }
+      .product-section {
+        flex-direction: column;
+        gap: 1em;
+        align-items: stretch;
+      }
+      .product-section img {
+        max-width: 70vw;
+        margin: 0 auto;
+        display: block;
+      }
+      .footer { font-size: 1em; }
+      .timeline { gap: 1.5em; }
+      .timeline-icon { width: 44px; height: 44px; font-size: 1.3em; margin-right: 0.7em;}
+      .timeline-content { padding: 0.8em 1em; }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" style="display:inline-block; margin: 20px; color:#256029; font-weight:bold; text-decoration:none;">← 返回首頁</a>
+  <div class="container">
+    <h1>🌱 永續快時尚產品履歷</h1>
+    <div class="product-section">
+      <div style="flex: 1;">
+        <div class="tag-container">
+          <span class="tag">#永續</span>
+          <span class="tag">#透明供應鏈</span>
+          <span class="tag">#快時尚</span>
+        </div>
+        <ul class="info-list">
+          <li><b>產品名稱：</b>舒適休閒上衣</li>
+          <li><b>貨號：</b>ss25-20250504</li>
+          <li><b>品牌：</b>BeLeaf</li>
+          <li><b>產地：</b>印尼、越南、柬埔寨</li>
+          <li><b>包裝日期：</b>2024/05/05</li>
+          <li><b>碳足跡：</b>0.42 Kg-CO₂（運送產生）</li>
+          <li><b>驗證機構：</b>國際永續紡織協會</li>
+        </ul>
+      </div>
+      <img src="shirt.jpg" alt="舒適休閒上衣" />
+    </div>
+    <hr>
+
+    <h2>🛤️ 供應鏈透明時間軸</h2>
+    <div class="timeline-outer">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-icon">🌱</div>
+          <div class="timeline-content">
+            <div class="timeline-location">印尼</div>
+            <div class="timeline-date">2024-03-01</div>
+            <div class="timeline-detail"><b>作業種類：</b>棉花採收</div>
+            <div class="timeline-detail"><b>作業內容：</b>人工採收</div>
+            <div class="timeline-detail"><b>備註：</b>－</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">🎨</div>
+          <div class="timeline-content">
+            <div class="timeline-location">越南</div>
+            <div class="timeline-date">2024-03-15</div>
+            <div class="timeline-detail"><b>作業種類：</b>染整</div>
+            <div class="timeline-detail"><b>作業內容：</b>天然染料</div>
+            <div class="timeline-detail"><b>備註：</b>低碳排</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">🧵</div>
+          <div class="timeline-content">
+            <div class="timeline-location">柬埔寨</div>
+            <div class="timeline-date">2024-04-01</div>
+            <div class="timeline-detail"><b>作業種類：</b>製衣</div>
+            <div class="timeline-detail"><b>作業內容：</b>自動化縫製</div>
+            <div class="timeline-detail"><b>備註：</b>－</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">📦</div>
+          <div class="timeline-content">
+            <div class="timeline-location">台灣</div>
+            <div class="timeline-date">2024-04-20</div>
+            <div class="timeline-detail"><b>作業種類：</b>包裝</div>
+            <div class="timeline-detail"><b>作業內容：</b>可分解包裝</div>
+            <div class="timeline-detail"><b>備註：</b>環保材質</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr>
+
+    <div class="section">
+      <h2>🔗 數位履歷與區塊鏈驗證</h2>
+      <p>本產品透過區塊鏈技術建立專屬的數位履歷，所有生產節點均上鏈紀錄，確保資訊不可竄改、完整透明。</p>
+      <ul>
+        <li>🧾 每筆作業皆對應唯一雜湊值與時間戳記</li>
+        <li>🌐 掃描 QR code 即可查詢產品生命歷程</li>
+        <li>🎯 支援品牌 ESG 稽核與政府補助申請</li>
+      </ul>
+    </div>
+    <hr>
+
+    <div class="section">
+      <h2>📦 BeLeaf 永續服務方案</h2>
+      <p><strong>BeLeaf 是快時尚品牌的永續消費整合平台</strong>，提供從顧問、工具到消費者參與的一站式綠色解決方案，協助品牌實現 ESG 轉型，並打造可持續的時尚生態圈 ♻️</p>
+      <ul>
+        <li>📊 串接品牌 ERP／生產系統，自動生成區塊鏈產品履歷</li>
+        <li>🧠 提供永續顧問服務，協助品牌完成碳足跡與供應鏈盤查</li>
+        <li>🔁 建立「eco-score」機制，讓消費者每次永續消費皆可累點兌換購物金或公益植樹</li>
+        <li>⚙️ 提供 SaaS 平台與 API，快速導入無痛轉型</li>
+        <li>💰 系統用戶可協助申請政府 ESG 與淨零補助</li>
+      </ul>
+    </div>
+    <hr>
+
+    <div class="footer">
+      BeLeaf 永續快時尚，讓每一件衣服都有故事 🌏<br>
+      contact us：BeLeaf.com.tw
+    </div>
+  </div>
+</body>
+</html>
